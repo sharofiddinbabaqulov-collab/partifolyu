@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeMovi — IT va Dasturlash Kurslari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --bg:#0a0e17;
+    --bg-soft:#0d1220;
+    --surface:#121828;
+    --surface-2:#161d30;
+    --border:#232b40;
+    --text:#e7ebf3;
+    --muted:#8b93a7;
+    --cyan:#22d3ee;
+    --violet:#a855f7;
+    --payme-1:#00c9c9;
+    --payme-2:#1fa2ff;
+    --danger:#f43f5e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(168,85,247,.10), transparent 60%),
+      radial-gradient(1200px 700px at 100% 0%, rgba(34,211,238,.08), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:'Inter',system-ui,sans-serif;
+  }
+  h1,h2,h3,.font-display{font-family:'Sora',sans-serif;}
+  .font-mono{font-family:'JetBrains Mono',monospace;}
+ 
+  ::-webkit-scrollbar{height:8px;width:8px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:#2b3350;border-radius:8px}
+  ::-webkit-scrollbar-thumb:hover{background:#3a4468}
+ 
+  .no-scrollbar::-webkit-scrollbar{display:none}
+  .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+ 
+  .glass{
+    background:rgba(10,14,23,.72);
+    backdrop-filter:blur(14px) saturate(140%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+  }
+ 
+  .grad-text{
+    background:linear-gradient(90deg,var(--cyan),var(--violet));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+ 
+  .card{
+    background:linear-gradient(180deg,var(--surface),var(--surface-2));
+    border:1px solid var(--border);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, border-color .35s ease;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(34,211,238,.45);
+    box-shadow:0 20px 45px -18px rgba(34,211,238,.35), 0 0 0 1px rgba(168,85,247,.15) inset;
+  }
+  .card:hover .poster-overlay{opacity:1}
+  .card:hover .poster-scale{transform:scale(1.06)}
+ 
+  .poster-scale{transition:transform .5s ease}
+  .poster-overlay{opacity:0;transition:opacity .35s ease}
+ 
+  .chip{
+    border:1px solid var(--border);
+    color:var(--muted);
+    transition:all .2s ease;
+    white-space:nowrap;
+  }
+  .chip.active,.chip:hover{
+    color:#0a0e17;
+    background:linear-gradient(90deg,var(--cyan),var(--violet));
+    border-color:transparent;
+  }
+ 
+  .tag-code{
+    font-family:'JetBrains Mono',monospace;
+    background:rgba(34,211,238,.08);
+    border:1px solid rgba(34,211,238,.25);
+    color:var(--cyan);
+  }
+ 
+  .btn-payme{
+    background:linear-gradient(90deg,var(--payme-1),var(--payme-2));
+    box-shadow:0 10px 25px -10px rgba(31,162,255,.6);
+    transition:filter .2s ease, transform .2s ease;
+  }
+  .btn-payme:hover{filter:brightness(1.12);transform:translateY(-1px)}
+  .btn-payme:active{transform:translateY(0)}
+ 
+  .discount-badge{
+    background:linear-gradient(135deg,var(--violet),#ec4899);
+  }
+ 
+  .rating-badge{
+    background:rgba(250,204,21,.1);
+    border:1px solid rgba(250,204,21,.35);
+    color:#facc15;
+  }
+ 
+  .preview-pill{
+    background:rgba(34,211,238,.08);
+    border:1px solid rgba(34,211,238,.35);
+    color:var(--cyan);
+    transition:all .2s ease;
+  }
+  .preview-pill:hover{
+    background:rgba(34,211,238,.16);
+    border-color:var(--cyan);
+  }
+ 
+  .video-mock{
+    background:radial-gradient(500px 260px at 30% 0%, rgba(34,211,238,.15), transparent 60%), #0b101c;
+    border:1px solid var(--border);
+    position:relative;
+    overflow:hidden;
+  }
+  .video-mock::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 1px, transparent 1px 40px);
+  }
+  .play-ring{
+    box-shadow:0 0 0 0 rgba(34,211,238,.55);
+    animation:playPulse 2.2s ease-out infinite;
+  }
+  @keyframes playPulse{
+    0%{box-shadow:0 0 0 0 rgba(34,211,238,.45)}
+    70%{box-shadow:0 0 0 22px rgba(34,211,238,0)}
+    100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}
+  }
+  .progress-fill{
+    background:linear-gradient(90deg,var(--cyan),var(--violet));
+    transition:width .3s linear;
+  }
+ 
+  .lesson-row{
+    transition:background .2s ease;
+  }
+  .lesson-row:hover{background:rgba(255,255,255,.03)}
+  .lesson-free{
+    background:rgba(34,211,238,.06);
+    border:1px solid rgba(34,211,238,.25);
+  }
+ 
+  .hero-banner{
+    background:
+      radial-gradient(900px 400px at 20% 0%, rgba(34,211,238,.18), transparent 60%),
+      radial-gradient(700px 500px at 90% 10%, rgba(168,85,247,.20), transparent 55%),
+      linear-gradient(180deg,#0d1424,#0a0e17);
+    border:1px solid var(--border);
+  }
+ 
+  .search-input:focus{box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+ 
+  dialog::backdrop{background:rgba(5,7,12,.75);backdrop-filter:blur(3px)}
+  dialog{border:none;padding:0;background:transparent;max-width:none;margin:auto}
+ 
+  .modal-scroll{max-height:82vh;overflow-y:auto}
+ 
+  .skel-icon{filter:drop-shadow(0 0 12px rgba(34,211,238,.35))}
+ 
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+  }
+ 
+  .fade-up{animation:fadeUp .5s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body class="min-h-screen">
+ 
+<!-- ===================== HEADER ===================== -->
+<header class="glass sticky top-0 z-40 border-b border-[var(--border)]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center gap-4 h-16">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2 shrink-0 group">
+        <span class="font-display font-800 text-lg sm:text-xl tracking-tight">
+          <span class="text-[var(--cyan)]">&lt;</span><span class="grad-text font-extrabold">Code</span><span class="text-white font-extrabold">Movi</span><span class="text-[var(--violet)]">/&gt;</span>
+        </span>
+      </a>
+ 
+      <!-- Search (desktop) -->
+      <div class="hidden md:flex flex-1 max-w-md relative">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.35-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="searchInput" type="text" placeholder="Kurs qidirish: Python, React, Flutter..."
+          class="search-input w-full bg-[var(--surface)] border border-[var(--border)] text-sm rounded-full pl-9 pr-4 py-2 outline-none placeholder:text-[var(--muted)] transition">
+      </div>
+ 
+      <div class="flex-1"></div>
+ 
+      <!-- Profile -->
+      <button class="hidden sm:flex items-center gap-2 bg-[var(--surface)] border border-[var(--border)] rounded-full pl-1.5 pr-3 py-1.5 hover:border-[var(--cyan)] transition">
+        <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[var(--cyan)] to-[var(--violet)] flex items-center justify-center text-[11px] font-bold text-black">AS</span>
+        <span class="text-sm text-[var(--muted)]">Profil</span>
+      </button>
+ 
+      <!-- Mobile search toggle -->
+      <button id="mobileSearchBtn" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)]">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.35-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      </button>
+    </div>
+ 
+    <!-- Mobile search field -->
+    <div id="mobileSearchWrap" class="md:hidden hidden pb-3">
+      <div class="relative">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--muted)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.35-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="searchInputMobile" type="text" placeholder="Kurs qidirish..."
+          class="search-input w-full bg-[var(--surface)] border border-[var(--border)] text-sm rounded-full pl-9 pr-4 py-2.5 outline-none placeholder:text-[var(--muted)]">
+      </div>
+    </div>
+ 
+    <!-- Category pills -->
+    <nav class="flex gap-2 overflow-x-auto no-scrollbar pb-3 -mx-1 px-1">
+      <button data-cat="all" class="chip active shrink-0 text-xs font-medium font-mono px-3.5 py-1.5 rounded-full">Barchasi</button>
+      <button data-cat="backend" class="chip shrink-0 text-xs font-medium font-mono px-3.5 py-1.5 rounded-full">Back-End</button>
+      <button data-cat="frontend" class="chip shrink-0 text-xs font-medium font-mono px-3.5 py-1.5 rounded-full">Front-End</button>
+      <button data-cat="python" class="chip shrink-0 text-xs font-medium font-mono px-3.5 py-1.5 rounded-full">Python</button>
+      <button data-cat="mobile" class="chip shrink-0 text-xs font-medium font-mono px-3.5 py-1.5 rounded-full">Mobil</button>
+      <button data-cat="security" class="chip shrink-0 text-xs font-medium font-mono px-3.5 py-1.5 rounded-full">Cyber Security</button>
+      <button data-cat="design" class="chip shrink-0 text-xs font-medium font-mono px-3.5 py-1.5 rounded-full">Grafik Dizayn</button>
+      <button data-cat="marketing" class="chip shrink-0 text-xs font-medium font-mono px-3.5 py-1.5 rounded-full">Marketing</button>
+    </nav>
+  </div>
+</header>
+ 
+<!-- ===================== HERO ===================== -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+  <div class="hero-banner rounded-3xl p-6 sm:p-10 lg:p-14 relative overflow-hidden fade-up">
+    <span class="tag-code inline-flex items-center gap-1.5 text-[11px] px-3 py-1 rounded-full mb-4">
+      <span class="w-1.5 h-1.5 rounded-full bg-[var(--cyan)] animate-pulse"></span> premyera_bo'limi.js
+    </span>
+    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight max-w-2xl">
+      Kod yozishni <span class="grad-text">tomosha qilgandek</span> o'rganing
+    </h1>
+    <p class="text-[var(--muted)] mt-4 max-w-xl text-sm sm:text-base">
+      Front-End'dan Cyber Security'gacha — amaliy IT kurslar to'plami. Har bir dars aniq narxda, chegirmalar bilan. O'zingizga mos yo'nalishni tanlang va bugun boshlang.
+    </p>
+    <div class="flex flex-wrap gap-3 mt-7">
+      <a href="#kurslar" class="bg-white text-black font-semibold text-sm px-6 py-3 rounded-full hover:bg-slate-200 transition">Kurslarni ko'rish</a>
+      <a href="#kurslar" class="border border-[var(--border)] text-sm px-6 py-3 rounded-full hover:border-[var(--cyan)] transition text-[var(--muted)] hover:text-white">Yo'nalishlar &darr;</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- ===================== COURSES GRID ===================== -->
+<main id="kurslar" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <div class="flex items-end justify-between mb-6">
+    <div>
+      <h2 class="font-display text-xl sm:text-2xl font-bold">Barcha kurslar</h2>
+      <p class="text-[var(--muted)] text-sm mt-1 font-mono" id="resultCount">8 ta kurs topildi</p>
+    </div>
+  </div>
+ 
+  <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+ 
+  <p id="emptyState" class="hidden text-center text-[var(--muted)] py-20 font-mono text-sm">
+    &gt; Hech narsa topilmadi. Boshqa so'z bilan qidirib ko'ring...
+  </p>
+</main>
+ 
+<!-- ===================== FOOTER ===================== -->
+<footer class="border-t border-[var(--border)] mt-16 relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute -top-24 left-10 w-72 h-72 rounded-full" style="background:radial-gradient(circle, rgba(34,211,238,.08), transparent 70%)"></div>
+    <div class="absolute -top-24 right-10 w-72 h-72 rounded-full" style="background:radial-gradient(circle, rgba(168,85,247,.08), transparent 70%)"></div>
+  </div>
+ 
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8 relative">
+ 
+    <!-- Newsletter strip -->
+    <div class="card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 mb-14">
+      <div>
+        <h3 class="font-display font-bold text-lg mb-1">Yangi kurslardan birinchi bo'lib xabardor bo'ling</h3>
+        <p class="text-sm text-[var(--muted)]">Chegirmalar, yangi yo'nalishlar va bepul darslar haqida email orqali bilib turing.</p>
+      </div>
+      <form id="newsletterForm" class="flex w-full lg:w-auto gap-2 shrink-0">
+        <input type="email" required placeholder="email@misol.uz"
+          class="search-input flex-1 lg:w-72 bg-[var(--surface)] border border-[var(--border)] text-sm rounded-full px-4 py-2.5 outline-none placeholder:text-[var(--muted)]">
+        <button type="submit" class="btn-payme text-xs font-bold text-white rounded-full px-5 whitespace-nowrap">Obuna bo'lish</button>
+      </form>
+    </div>
+ 
+    <!-- Columns -->
+    <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+ 
+      <!-- Brand -->
+      <div class="col-span-2 lg:col-span-2 pr-0 lg:pr-8">
+        <span class="font-display font-extrabold text-lg">
+          <span class="text-[var(--cyan)]">&lt;</span><span class="grad-text">Code</span><span class="text-white">Movi</span><span class="text-[var(--violet)]">/&gt;</span>
+        </span>
+        <p class="text-sm text-[var(--muted)] mt-3 max-w-sm leading-relaxed">
+          IT va dasturlash bo'yicha amaliy kurslar platformasi. Front-End'dan Cyber Security'gacha — kod yozishni tomosha qilgandek qiziqarli o'rganing.
+        </p>
+        <div class="flex items-center gap-2.5 mt-5">
+          <a href="#" aria-label="Telegram" class="w-9 h-9 rounded-full bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center hover:border-[var(--cyan)] hover:text-[var(--cyan)] transition text-[var(--muted)]">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M21.9 4.6c.2-.9-.6-1.6-1.4-1.3L2.4 10.2c-.9.3-.9 1.6 0 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.5-2.4 4.5 3.4c.7.5 1.7.1 1.9-.7l3.6-15.3zM8.3 13.2l9.3-6.1c.3-.2.6.2.4.4l-7.6 7.1c-.3.3-.5.7-.5 1.1l-.2 2.4-1-3.6c-.1-.5 0-1 .6-1.3z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center hover:border-[var(--cyan)] hover:text-[var(--cyan)] transition text-[var(--muted)]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" stroke-width="2"/><circle cx="12" cy="12" r="3.5" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-full bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center hover:border-[var(--cyan)] hover:text-[var(--cyan)] transition text-[var(--muted)]">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5" stroke-width="2"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center hover:border-[var(--cyan)] hover:text-[var(--cyan)] transition text-[var(--muted)]">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M4.98 3.5a2 2 0 110 4 2 2 0 010-4zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.77V21h-4v-5.7c0-1.36-.02-3.1-1.9-3.1-1.9 0-2.2 1.48-2.2 3v5.8h-4z"/></svg>
+          </a>
+        </div>
+      </div>
+ 
+      <!-- Yo'nalishlar -->
+      <div>
+        <h4 class="font-mono text-xs tracking-wider text-[var(--cyan)] mb-4">// Yo'nalishlar</h4>
+        <ul class="space-y-2.5 text-sm text-[var(--muted)]">
+          <li><a href="#kurslar" class="hover:text-white transition">Front-End</a></li>
+          <li><a href="#kurslar" class="hover:text-white transition">Back-End</a></li>
+          <li><a href="#kurslar" class="hover:text-white transition">Python</a></li>
+          <li><a href="#kurslar" class="hover:text-white transition">Mobil dasturlash</a></li>
+          <li><a href="#kurslar" class="hover:text-white transition">Cyber Security</a></li>
+          <li><a href="#kurslar" class="hover:text-white transition">Grafik Dizayn</a></li>
+        </ul>
+      </div>
+ 
+      <!-- Kompaniya -->
+      <div>
+        <h4 class="font-mono text-xs tracking-wider text-[var(--cyan)] mb-4">// Kompaniya</h4>
+        <ul class="space-y-2.5 text-sm text-[var(--muted)]">
+          <li><a href="#" class="hover:text-white transition">Biz haqimizda</a></li>
+          <li><a href="#" class="hover:text-white transition">Instruktorlar</a></li>
+          <li><a href="#" class="hover:text-white transition">Ko'p so'raladigan savollar</a></li>
+          <li><a href="#" class="hover:text-white transition">Foydalanish shartlari</a></li>
+          <li><a href="#" class="hover:text-white transition">Maxfiylik siyosati</a></li>
+          <li><a href="#" class="hover:text-white transition">Bog'lanish</a></li>
+        </ul>
+      </div>
+ 
+      <!-- Aloqa -->
+      <div class="col-span-2 sm:col-span-1">
+        <h4 class="font-mono text-xs tracking-wider text-[var(--cyan)] mb-4">// Aloqa</h4>
+        <ul class="space-y-3 text-sm text-[var(--muted)]">
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--violet)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h2.28a1 1 0 01.98.8l.9 4a1 1 0 01-.5 1.11l-1.7.85a13 13 0 006.4 6.4l.85-1.7a1 1 0 011.11-.5l4 .9a1 1 0 01.8.98V19a2 2 0 01-2 2h-1C9.16 21 3 14.84 3 7V6z"/></svg>
+            <a href="tel:+998901234567" class="hover:text-white transition font-mono">+998 90 123 45 67</a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--violet)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <a href="mailto:hello@codemovi.uz" class="hover:text-white transition font-mono">hello@codemovi.uz</a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-[var(--violet)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>Toshkent, Amir Temur ko'chasi 1</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+ 
+    <!-- Payment methods -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 py-6 border-t border-[var(--border)]">
+      <div class="flex items-center gap-2.5">
+        <span class="text-xs text-[var(--muted)] font-mono mr-1">To'lov usullari:</span>
+        <span class="btn-payme text-[11px] font-bold text-white px-3 py-1.5 rounded-md">Payme</span>
+        <span class="bg-[var(--surface)] border border-[var(--border)] text-[11px] font-bold px-3 py-1.5 rounded-md text-[var(--muted)]">Click</span>
+        <span class="bg-[var(--surface)] border border-[var(--border)] text-[11px] font-bold px-3 py-1.5 rounded-md text-[var(--muted)]">Uzcard</span>
+        <span class="bg-[var(--surface)] border border-[var(--border)] text-[11px] font-bold px-3 py-1.5 rounded-md text-[var(--muted)]">Humo</span>
+      </div>
+      <div class="tag-code text-[11px] px-3 py-1.5 rounded-full">SSL bilan himoyalangan to'lov</div>
+    </div>
+ 
+    <!-- Bottom bar -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-6 border-t border-[var(--border)] text-xs text-[var(--muted)]">
+      <p class="font-mono">© <span id="footerYear"></span> CodeMovi.uz — Barcha huquqlar himoyalangan</p>
+      <p class="font-mono flex items-center gap-1.5">Made with <span class="text-[var(--violet)]">♥</span> in Uzbekistan</p>
+    </div>
+  </div>
+</footer>
+ 
+<!-- ===================== MODAL ===================== -->
+<dialog id="courseModal" class="w-full">
+  <div class="glass border border-[var(--border)] rounded-2xl sm:rounded-3xl w-[92vw] sm:w-[560px] modal-scroll" id="modalBody"></div>
+</dialog>
+ 
+<dialog id="previewModal" class="w-full">
+  <div class="glass border border-[var(--border)] rounded-2xl sm:rounded-3xl w-[92vw] sm:w-[540px] modal-scroll" id="previewBody"></div>
+</dialog>
+ 
+<script>
+/* ============================================================
+   MA'LUMOTLAR: Kurslar bazasi
+   Har bir dars narxi = 45 000 so'm (barcha kurslar uchun bir xil)
+   ============================================================ */
+const PRICE_PER_LESSON = 45000;
+ 
+const courses = [
+  {
+    id: "py-backend",
+    title: "Full-Stack Python Pro",
+    category: "python",
+    catLabel: "Python",
+    level: "Boshlang'ich",
+    rating: 4.9,
+    lessons: 32,
+    discount: 15,
+    duration: "3 oy",
+    icon: "🐍",
+    previewMin: "9:12",
+    grad: "from-[#1e6b4f] to-[#0a3d2e]",
+    desc: "Python asoslaridan Django/FastAPI'gacha — real loyihalar orqali backend dasturlashni chuqur o'rganing.",
+    syllabus: ["Python sintaksisi va OOP", "Ma'lumotlar tuzilmalari", "Django REST Framework", "PostgreSQL va ORM", "Docker & Deploy", "Yakuniy loyiha himoyasi"]
+  },
+  {
+    id: "react-next",
+    title: "React & Next.js Front-End",
+    category: "frontend",
+    catLabel: "Front-End",
+    level: "O'rta",
+    rating: 4.8,
+    lessons: 28,
+    discount: 12,
+    duration: "2.5 oy",
+    icon: "⚛️",
+    previewMin: "7:48",
+    grad: "from-[#0e5f7a] to-[#062d3a]",
+    desc: "Zamonaviy komponentlar, hooks, server-side rendering va Next.js yordamida professional interfeyslar yaratish.",
+    syllabus: ["JavaScript ES6+", "React Hooks & State", "Next.js App Router", "Tailwind CSS", "API bilan ishlash", "Vercel'da deploy"]
+  },
+  {
+    id: "flutter-mobile",
+    title: "Flutter Mobil Dasturlash",
+    category: "mobile",
+    catLabel: "Mobil",
+    level: "Boshlang'ich",
+    rating: 4.7,
+    lessons: 24,
+    discount: 10,
+    duration: "2 oy",
+    icon: "📱",
+    previewMin: "6:35",
+    grad: "from-[#1e4fa0] to-[#0a1f4d]",
+    desc: "Bitta kod bazasidan Android va iOS uchun tezkor, chiroyli mobil ilovalar yaratishni o'rganing.",
+    syllabus: ["Dart tili asoslari", "Widget arxitekturasi", "State management (Provider/Bloc)", "Firebase integratsiyasi", "REST API ulash", "Play Market'ga chiqarish"]
+  },
+  {
+    id: "cyber-security",
+    title: "Cyber Security Pro",
+    category: "security",
+    catLabel: "Cyber Security",
+    level: "Yuqori",
+    rating: 4.9,
+    lessons: 20,
+    discount: 18,
+    duration: "2 oy",
+    icon: "🛡️",
+    previewMin: "10:20",
+    grad: "from-[#7a1e3f] to-[#3a0a1c]",
+    desc: "Tarmoq xavfsizligi, penetratsion testlash va axborotni himoyalash bo'yicha amaliy ko'nikmalar.",
+    syllabus: ["Tarmoq asoslari & Linux", "Ethical Hacking kirish", "Web zaifliklarni topish", "Penetration testing", "Kripto va shifrlash", "Xavfsizlik auditi"]
+  },
+  {
+    id: "uxui-design",
+    title: "UX/UI Dizayn Masterclass",
+    category: "design",
+    catLabel: "Grafik Dizayn",
+    level: "Boshlang'ich",
+    rating: 4.6,
+    lessons: 18,
+    discount: 10,
+    duration: "1.5 oy",
+    icon: "🎨",
+    previewMin: "8:05",
+    grad: "from-[#6b1ea0] to-[#2e0a4d]",
+    desc: "Figma'da foydalanuvchi tajribasi va interfeys dizaynini noldan professional darajada o'rganing.",
+    syllabus: ["Dizayn asoslari & UX tadqiqot", "Figma bo'yicha chuqur bilim", "Wireframe & Prototip", "Dizayn tizimlari", "Mobile-first dizayn", "Portfolio loyihasi"]
+  },
+  {
+    id: "smm-marketing",
+    title: "SMM va Raqamli Marketing",
+    category: "marketing",
+    catLabel: "Marketing",
+    level: "Boshlang'ich",
+    rating: 4.5,
+    lessons: 16,
+    discount: 8,
+    duration: "1.5 oy",
+    icon: "📈",
+    previewMin: "5:52",
+    grad: "from-[#a06a1e] to-[#4d310a]",
+    desc: "Ijtimoiy tarmoqlarda brend yaratish, targeting va kontent strategiyasini amalda o'rganing.",
+    syllabus: ["SMM strategiyasi asoslari", "Instagram/Telegram targeting", "Kontent-reja tuzish", "Meta Ads Manager", "Analitika va KPI", "Real loyiha ustida ishlash"]
+  },
+  {
+    id: "java-backend",
+    title: "Java Backend Development",
+    category: "backend",
+    catLabel: "Back-End",
+    level: "O'rta",
+    rating: 4.8,
+    lessons: 30,
+    discount: 14,
+    duration: "3 oy",
+    icon: "☕",
+    previewMin: "9:40",
+    grad: "from-[#8a4a1e] to-[#3d200a]",
+    desc: "Spring Boot asosida korporativ darajadagi backend tizimlarni loyihalash va qurishni o'rganing.",
+    syllabus: ["Java OOP chuqur kurs", "Spring Boot asoslari", "REST API arxitekturasi", "MySQL & Hibernate", "Xavfsizlik (Spring Security)", "Mikroservislar kirish"]
+  },
+  {
+    id: "js-algorithms",
+    title: "JavaScript Algoritmlar",
+    category: "frontend",
+    catLabel: "Front-End",
+    level: "Yuqori",
+    rating: 4.9,
+    lessons: 22,
+    discount: 12,
+    duration: "2 oy",
+    icon: "🧮",
+    previewMin: "11:15",
+    grad: "from-[#1e8a7a] to-[#0a3d35]",
+    desc: "Ma'lumotlar tuzilmalari va algoritmlarni JavaScript'da chuqur o'zlashtiring, texnik intervyularga tayyorlaning.",
+    syllabus: ["Murakkablik tahlili (Big O)", "Massivlar & Hash-jadval", "Bog'langan ro'yxatlar", "Daraxtlar & Graflar", "Dinamik dasturlash", "Mock-intervyu amaliyoti"]
+  }
+];
+ 
+/* ============================================================
+   YORDAMCHI FUNKSIYALAR
+   ============================================================ */
+function formatSom(n){
+  return n.toLocaleString('ru-RU').replace(/,/g, ' ') + " so'm";
+}
+ 
+function computePrice(course){
+  const total = course.lessons * PRICE_PER_LESSON;
+  const original = Math.round((total / (1 - course.discount / 100)) / 1000) * 1000;
+  return { total, original };
+}
+ 
+function paymeLink(course, amount){
+  // Demo maqsadida: production'da bu yerga haqiqiy Payme merchant checkout
+  // havolasi (https://checkout.paycom.uz/base64(params)) qo'yiladi.
+  const params = new URLSearchParams({ course: course.id, amount });
+  return "https://payme.uz/?" + params.toString();
+}
+ 
+/* ============================================================
+   KARTOCHKA RENDER
+   ============================================================ */
+function courseCard(course){
+  const { total, original } = computePrice(course);
+  return `
+  <article class="card rounded-2xl overflow-hidden flex flex-col fade-up" data-title="${course.title.toLowerCase()}" data-category="${course.category}">
+    <div class="relative h-40 bg-gradient-to-br ${course.grad} flex items-center justify-center overflow-hidden">
+      <span class="text-5xl poster-scale skel-icon">${course.icon}</span>
+      <div class="poster-overlay absolute inset-0 bg-black/45 flex items-center justify-center">
+        <button data-open="${course.id}" class="text-xs font-semibold bg-white text-black px-4 py-2 rounded-full">Batafsil ko'rish</button>
+      </div>
+      <span class="discount-badge absolute top-2.5 left-2.5 text-[10px] font-bold text-white px-2 py-1 rounded-full">-${course.discount}%</span>
+      <span class="tag-code absolute top-2.5 right-2.5 text-[10px] px-2 py-1 rounded-full">${course.catLabel}</span>
+    </div>
+ 
+    <div class="p-4 flex flex-col flex-1">
+      <h3 class="font-display font-bold text-sm leading-snug mb-1.5">${course.title}</h3>
+ 
+      <div class="flex items-center gap-2 text-xs mb-3">
+        <span class="rating-badge px-2 py-0.5 rounded-full font-mono">⭐ ${course.rating}</span>
+        <span class="text-[var(--muted)]">|</span>
+        <span class="text-[var(--muted)]">${course.level}</span>
+      </div>
+ 
+      <div class="flex items-center gap-1.5 flex-wrap mb-3">
+        <span class="tag-code text-[11px] px-2 py-1 rounded-md">&lt;${course.lessons}_dars/&gt;</span>
+        <span class="tag-code text-[11px] px-2 py-1 rounded-md">⏱ ${course.duration}</span>
+      </div>
+ 
+      <button data-preview="${course.id}" class="preview-pill w-full flex items-center justify-center gap-1.5 text-[11px] font-semibold font-mono rounded-lg py-2 mb-4">
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        Bepul sinov darsi (${course.previewMin})
+      </button>
+ 
+      <div class="mt-auto">
+        <p class="text-[11px] text-[var(--muted)] font-mono">Har bir dars: ${formatSom(PRICE_PER_LESSON)}</p>
+        <div class="flex items-baseline gap-2 mt-1 mb-4">
+          <span class="text-lg font-extrabold font-mono">${formatSom(total)}</span>
+          <span class="text-xs text-[var(--muted)] line-through font-mono">${formatSom(original)}</span>
+        </div>
+ 
+        <div class="flex flex-col gap-2">
+          <button data-open="${course.id}" class="text-xs font-semibold border border-[var(--border)] rounded-full py-2.5 hover:border-[var(--cyan)] transition">
+            Batafsil
+          </button>
+          <a href="${paymeLink(course, total)}" target="_blank" rel="noopener"
+             class="btn-payme text-xs font-bold text-white rounded-full py-2.5 flex items-center justify-center gap-1.5">
+            <span>To'lov: Payme</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+ 
+/* ============================================================
+   MODAL RENDER
+   ============================================================ */
+const modal = document.getElementById('courseModal');
+const modalBody = document.getElementById('modalBody');
+ 
+function openModal(id){
+  const course = courses.find(c => c.id === id);
+  if(!course) return;
+  const { total, original } = computePrice(course);
+ 
+  modalBody.innerHTML = `
+    <div class="relative h-44 sm:h-52 bg-gradient-to-br ${course.grad} flex items-center justify-center rounded-t-2xl sm:rounded-t-3xl">
+      <span class="text-6xl skel-icon">${course.icon}</span>
+      <button data-close class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/40 hover:bg-black/60 flex items-center justify-center text-white">✕</button>
+      <span class="discount-badge absolute top-3 left-3 text-[10px] font-bold text-white px-2.5 py-1 rounded-full">-${course.discount}% chegirma</span>
+    </div>
+ 
+    <div class="p-5 sm:p-7">
+      <span class="tag-code inline-block text-[10px] px-2 py-1 rounded-full mb-2">${course.catLabel}</span>
+      <h3 class="font-display text-xl font-extrabold mb-2">${course.title}</h3>
+ 
+      <div class="flex items-center gap-2 text-xs mb-4">
+        <span class="rating-badge px-2 py-0.5 rounded-full font-mono">⭐ ${course.rating}</span>
+        <span class="text-[var(--muted)]">|</span>
+        <span class="text-[var(--muted)]">${course.level}</span>
+        <span class="text-[var(--muted)]">|</span>
+        <span class="text-[var(--muted)]">⏱ ${course.duration}</span>
+      </div>
+ 
+      <p class="text-sm text-[var(--muted)] leading-relaxed mb-5">${course.desc}</p>
+ 
+      <button data-preview="${course.id}" class="preview-pill w-full flex items-center justify-center gap-2 text-sm font-semibold rounded-xl py-3 mb-6">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        Bepul sinov darsini ko'rish · ${course.previewMin}
+      </button>
+ 
+      <h4 class="font-display text-sm font-bold mb-2.5">Kurs dasturi</h4>
+      <ul class="space-y-1.5 mb-6">
+        ${course.syllabus.map((s,i) => `
+          <li class="lesson-row flex items-center gap-2.5 text-sm rounded-lg px-2.5 py-2 ${i===0 ? 'lesson-free cursor-pointer' : ''}" ${i===0 ? `data-preview="${course.id}"` : ''}>
+            <span class="font-mono text-[10px] w-5 shrink-0 ${i===0 ? 'text-[var(--cyan)]' : 'text-[var(--muted)]'}">${String(i+1).padStart(2,'0')}</span>
+            <span class="flex-1 ${i===0 ? 'text-[var(--text)]' : 'text-[var(--muted)]'}">${s}</span>
+            ${i===0
+              ? `<span class="tag-code text-[9px] px-2 py-0.5 rounded-full shrink-0">BEPUL</span>`
+              : `<svg class="w-3.5 h-3.5 text-[var(--muted)] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>`
+            }
+          </li>`).join('')}
+      </ul>
+ 
+      <div class="bg-[var(--surface-2)] border border-[var(--border)] rounded-xl p-4 mb-5">
+        <div class="flex justify-between text-xs text-[var(--muted)] font-mono mb-1.5">
+          <span>${course.lessons} dars × ${formatSom(PRICE_PER_LESSON)}</span>
+          <span class="line-through">${formatSom(original)}</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-sm text-[var(--muted)]">Jami narx</span>
+          <span class="text-xl font-extrabold font-mono grad-text">${formatSom(total)}</span>
+        </div>
+      </div>
+ 
+      <a href="${paymeLink(course, total)}" target="_blank" rel="noopener"
+         class="btn-payme w-full text-sm font-bold text-white rounded-full py-3.5 flex items-center justify-center gap-2">
+        <span>To'lov usuli: Payme orqali to'lash</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      </a>
+    </div>
+  `;
+ 
+  modal.showModal();
+}
+ 
+modal.addEventListener('click', (e) => {
+  if(e.target === modal || e.target.closest('[data-close]')) modal.close();
+});
+ 
+/* ============================================================
+   BEPUL SINOV DARSI (PREVIEW LESSON) MODAL
+   ============================================================ */
+const previewModal = document.getElementById('previewModal');
+const previewBody = document.getElementById('previewBody');
+let previewTimer = null;
+ 
+function parseDurationToSec(str){
+  const [m, s] = str.split(':').map(Number);
+  return m * 60 + s;
+}
+ 
+function openPreview(id){
+  const course = courses.find(c => c.id === id);
+  if(!course) return;
+  const { total } = computePrice(course);
+  const totalSec = parseDurationToSec(course.previewMin);
+ 
+  previewBody.innerHTML = `
+    <div class="p-4 sm:p-5 flex items-center justify-between border-b border-[var(--border)]">
+      <div class="flex items-center gap-2">
+        <span class="tag-code text-[10px] px-2 py-1 rounded-full">BEPUL SINOV</span>
+        <span class="text-xs text-[var(--muted)] hidden sm:inline">${course.title}</span>
+      </div>
+      <button data-close-preview class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center">✕</button>
+    </div>
+ 
+    <div class="video-mock aspect-video flex items-center justify-center">
+      <button id="playToggle" class="play-ring w-16 h-16 rounded-full bg-white/95 flex items-center justify-center relative z-10">
+        <svg id="playIcon" class="w-6 h-6 text-black translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <span class="absolute top-3 left-3 text-4xl opacity-20">${course.icon}</span>
+    </div>
+ 
+    <div class="px-4 sm:px-5 pt-3">
+      <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
+        <div id="previewProgress" class="progress-fill h-full rounded-full" style="width:0%"></div>
+      </div>
+      <div class="flex justify-between mt-1.5 mb-4">
+        <span id="previewTime" class="font-mono text-[11px] text-[var(--muted)]">0:00</span>
+        <span class="font-mono text-[11px] text-[var(--muted)]">${course.previewMin}</span>
+      </div>
+    </div>
+ 
+    <div class="px-4 sm:px-5 pb-5">
+      <h3 class="font-display font-bold text-base mb-1">1-dars: ${course.syllabus[0]}</h3>
+      <p class="text-sm text-[var(--muted)] mb-4">Bu — "${course.title}" kursining birinchi darsi, hech qanday to'lovsiz. Yoqsa, kursning qolgan ${course.lessons - 1} darsini pastdagi tugma orqali sotib olishingiz mumkin.</p>
+ 
+      <a href="${paymeLink(course, total)}" target="_blank" rel="noopener"
+         class="btn-payme w-full text-sm font-bold text-white rounded-full py-3.5 flex items-center justify-center gap-2">
+        <span>Kursni to'liq sotib olish — ${formatSom(total)}</span>
+      </a>
+    </div>
+  `;
+ 
+  previewModal.showModal();
+ 
+  // Fake play/pause + progress simulation
+  let elapsed = 0;
+  let playing = false;
+  const btn = document.getElementById('playToggle');
+  const icon = document.getElementById('playIcon');
+  const progressEl = document.getElementById('previewProgress');
+  const timeEl = document.getElementById('previewTime');
+ 
+  function formatTime(sec){
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  }
+ 
+  function tick(){
+    elapsed += 1;
+    if(elapsed >= totalSec){
+      elapsed = totalSec;
+      playing = false;
+      icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      clearInterval(previewTimer);
+    }
+    progressEl.style.width = (elapsed / totalSec * 100) + '%';
+    timeEl.textContent = formatTime(elapsed);
+  }
+ 
+  btn.addEventListener('click', () => {
+    playing = !playing;
+    if(playing){
+      icon.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+      previewTimer = setInterval(tick, 1000);
+    } else {
+      icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      clearInterval(previewTimer);
+    }
+  });
+}
+ 
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('[data-preview]');
+  if(trigger){
+    e.preventDefault();
+    openPreview(trigger.dataset.preview);
+  }
+});
+ 
+previewModal.addEventListener('click', (e) => {
+  if(e.target === previewModal || e.target.closest('[data-close-preview]')) previewModal.close();
+});
+previewModal.addEventListener('close', () => clearInterval(previewTimer));
+ 
+/* ============================================================
+   GRID RENDER + FILTER + SEARCH
+   ============================================================ */
+const grid = document.getElementById('grid');
+const emptyState = document.getElementById('emptyState');
+const resultCount = document.getElementById('resultCount');
+ 
+function renderGrid(){
+  grid.innerHTML = courses.map(courseCard).join('');
+}
+renderGrid();
+ 
+let activeCategory = 'all';
+let searchQuery = '';
+ 
+function applyFilters(){
+  const cards = grid.querySelectorAll('.card');
+  let visible = 0;
+  cards.forEach(card => {
+    const matchesCat = activeCategory === 'all' || card.dataset.category === activeCategory;
+    const matchesSearch = card.dataset.title.includes(searchQuery.toLowerCase());
+    const show = matchesCat && matchesSearch;
+    card.style.display = show ? '' : 'none';
+    if(show) visible++;
+  });
+  resultCount.textContent = `${visible} ta kurs topildi`;
+  emptyState.classList.toggle('hidden', visible !== 0);
+  grid.classList.toggle('hidden', visible === 0);
+}
+ 
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    activeCategory = chip.dataset.cat;
+    applyFilters();
+  });
+});
+ 
+function bindSearch(input){
+  input.addEventListener('input', (e) => {
+    searchQuery = e.target.value.trim();
+    applyFilters();
+  });
+}
+bindSearch(document.getElementById('searchInput'));
+bindSearch(document.getElementById('searchInputMobile'));
+ 
+document.getElementById('mobileSearchBtn').addEventListener('click', () => {
+  document.getElementById('mobileSearchWrap').classList.toggle('hidden');
+});
+ 
+grid.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-open]');
+  if(btn) openModal(btn.dataset.open);
+});
+ 
+/* ============================================================
+   FOOTER: yil avtomatik yangilanishi + obuna formasi
+   ============================================================ */
+document.getElementById('footerYear').textContent = new Date().getFullYear();
+ 
+const newsletterForm = document.getElementById('newsletterForm');
+if(newsletterForm){
+  newsletterForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = newsletterForm.querySelector('button');
+    const originalText = btn.textContent;
+    btn.textContent = 'Obuna bo\'lindi ✓';
+    btn.disabled = true;
+    newsletterForm.querySelector('input').value = '';
+    setTimeout(() => { btn.textContent = originalText; btn.disabled = false; }, 2500);
+  });
+}
+ 
+</script>
+</body>
+</html>
